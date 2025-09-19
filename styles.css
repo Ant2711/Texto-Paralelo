@@ -1,0 +1,264 @@
+:root {
+  --bg-gradient: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+  --text-color: #333333;
+  --section-bg: rgba(255, 255, 255, 0.9);
+  --section-shadow: rgba(0, 0, 0, 0.1);
+  --button-bg-start: #6dd5ed;
+  --button-bg-end: #2193b0;
+  --button-text-color: white;
+  --tema-box-bg: #e0e7f3;
+  --tema-box-border: #fbc02d;
+  --pre-bg: #f0f0f0;
+  --pre-color: #333333;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  font-size: 11pt;
+  line-height: 1.5;
+  margin: 0;
+  padding: 0;
+  background: var(--bg-gradient);
+  color: var(--text-color);
+  transition: background 0.5s ease, color 0.5s ease;
+  min-height: 100vh;
+}
+
+/* PARTICLES JS BACKGROUND */
+#particles-js {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  top: 0;
+  left: 0;
+  background: var(--bg-gradient);
+}
+
+/* CONTAINER */
+.container {
+  max-width: 960px;
+  margin: auto;
+  padding: 20px;
+  position: relative;
+  z-index: 1;
+}
+
+/* SECCIONES */
+.section {
+  display: none;
+  text-align: justify;
+  animation: fadeIn 0.4s ease-in-out;
+  background-color: var(--section-bg);
+  padding: 2em;
+  margin: 1em 0;
+  border-radius: 12px;
+  box-shadow: 0 8px 16px var(--section-shadow);
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
+.section.active {
+  display: block;
+}
+
+h1 {
+  text-align: center;
+  color: #6dd5ed;
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+h2 {
+  text-align: center;
+  font-size: 24px;
+  color: #fbc02d;
+  margin-bottom: 20px;
+}
+
+.intro-text {
+  text-align: center;
+  margin-bottom: 30px;
+  color: #666666;
+  text-align: justify;
+}
+/* MENÚ BOTONES */
+.menu-buttons {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.tema-box {
+  background-color: var(--tema-box-bg);
+  border: 2px solid var(--tema-box-border);
+  padding: 20px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.tema-box:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.tema-box h3 {
+  margin-top: 0;
+  color: #2193b0;
+  font-size: 1.2em;
+}
+
+.tema-box p {
+  font-size: 0.9em;
+  line-height: 1.4;
+  color: #555555;
+  margin-top: 10px;
+}
+
+/* CARÁTULA */
+.caratula-box {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  text-align: center;
+}
+
+.logo-caratula {
+  width: 150px;
+  height: 150px;
+  margin-bottom: 20px;
+  border-radius: 50%;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.caratula-box h1 {
+  font-size: 2.5em;
+  margin-bottom: 5px;
+  color: #2193b0;
+}
+
+.caratula-box p {
+  font-size: 1.1em;
+  margin: 5px 0;
+  color: #666666;
+}
+
+/* BOTONES */
+button {
+  display: block;
+  width: 100%;
+  padding: 12px 20px;
+  font-size: 16px;
+  color: var(--button-text-color);
+  background-image: linear-gradient(to right, var(--button-bg-start), var(--button-bg-end));
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  margin-top: 20px;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* TEMA ESPECÍFICO */
+.tema {
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.tema h3 {
+  color: #fbc02d;
+  margin-top: 20px;
+  margin-bottom: 10px;
+}
+
+.tema ul,
+.tema ol {
+  margin-left: 20px;
+  line-height: 1.5;
+}
+
+.tema li {
+  margin-bottom: 8px;
+}
+
+.imagen-fibona,
+.imagen-triangu {
+  display: flex;
+  justify-content: center;
+  margin: 2em 0;
+}
+
+/* GLOSARIO Y BIBLIOGRAFÍA */
+#glosario,
+#bibliografia {
+  line-height: 1.6;
+}
+
+#glosario h3,
+#bibliografia h3 {
+  color: #2193b0;
+  border-bottom: 2px solid #2193b0;
+  padding-bottom: 5px;
+  margin-top: 30px;
+}
+
+/* Modo Noche */
+body.night-mode {
+  --bg-gradient: linear-gradient(135deg, #2c3e50, #000000);
+  --text-color: #ecf0f1;
+  --section-bg: rgba(44, 62, 80, 0.85);
+  --section-shadow: rgba(0, 0, 0, 0.3);
+  --button-bg-start: #34495e;
+  --button-bg-end: #2c3e50;
+  --button-text-color: #ecf0f1;
+  --tema-box-bg: #34495e;
+  --tema-box-border: #f39c12;
+  --pre-bg: #333333;
+  --pre-color: #cccccc;
+}
+
+/* Estilos adicionales para night mode */
+.night-mode h1 {
+  color: #f39c12;
+}
+
+.night-mode h2 {
+  color: #e67e22;
+}
+
+.night-mode .intro-text {
+  color: #bdc3c7;
+}
+
+.night-mode .tema-box h3 {
+  color: #f39c12;
+}
+
+.night-mode .tema-box p {
+  color: #bdc3c7;
+}
+
+.night-mode #glosario h3,
+.night-mode #bibliografia h3 {
+  color: #f39c12;
+  border-bottom: 2px solid #f39c12;
+}
+
+/* Animaciones */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
